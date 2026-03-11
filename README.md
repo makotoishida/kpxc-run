@@ -1,27 +1,27 @@
-# KeePassXC + macOS Keychain wrappers
+## KeePassXC + macOS Keychain wrappers
 
-このセットは、KeePassXC の master password を **macOS Keychain** に保存し、必要なときだけ `keepassxc-cli` に渡して使うためのものです。
+This set of scripts stores the KeePassXC master password in **macOS Keychain** and passes it to `keepassxc-cli` only when needed.
 
-- `kpxc.sh`: `keepassxc-cli` の薄いラッパー
-- `kpxc-run.sh`: KeePassXC の `Notes` フィールドに書いた `.env` 形式を読み取り、指定コマンドへ環境変数注入して実行
+- `kpxc.sh`: thin wrapper around `keepassxc-cli`
+- `kpxc-run.sh`: reads `.env`-style content from the KeePassXC entry `Notes` field, injects them as environment variables, and runs a command
 
-`eval` は使いません。
+`eval` is not used.
 
 ---
 
-## 1. 前提
+## 1. Requirements
 
-必要なコマンド:
+Required commands:
 
 - `keepassxc-cli`
-- macOS の `security`
+- macOS `security`
 - `bash`
 
-この README は、2本のスクリプトを `~/bin` に置く前提です。
+This README assumes you put the two scripts under `~/bin`.
 
 ---
 
-## 2. 配置(.sh拡張子を外して~/bin/にコピー)
+## 2. Install (remove .sh extension and copy to ~/bin)
 
 ```bash
 mkdir -p ~/bin
@@ -30,13 +30,13 @@ cp ./kpxc-run.sh ~/bin/kpxc-run
 chmod +x ~/bin/kpxc ~/bin/kpxc-run
 ```
 
-`~/bin` が `PATH` に入っていない場合は、`~/.zshrc` に追加します。
+If `~/bin` is not in your `PATH`, add this to `~/.zshrc`:
 
 ```bash
 export PATH="$HOME/bin:$PATH"
 ```
 
-反映:
+Apply the change:
 
 ```bash
 source ~/.zshrc
@@ -44,22 +44,22 @@ source ~/.zshrc
 
 ---
 
-## 3. Keychain に KeePassXC master password を保存
+## 3. Store KeePassXC master password in Keychain
 
-例として、`service` 名を `keepassxc-dev` にする場合:
+Example: use `keepassxc-dev` as the `service` name:
 
 ```bash
 security add-generic-password -a "$USER" -s "keepassxc-dev" -w
 ```
 
-本番用などを分けたい場合:
+If you want to separate environments such as production:
 
 ```bash
 security add-generic-password -a "$USER" -s "keepassxc-prod" -w
 security add-generic-password -a "$USER" -s "keepassxc-personal" -w
 ```
 
-取得確認:
+Check retrieval:
 
 ```bash
 security find-generic-password -a "$USER" -s "keepassxc-dev" -w
@@ -67,33 +67,33 @@ security find-generic-password -a "$USER" -s "keepassxc-dev" -w
 
 ---
 
-## 4. KeePassXC 側の準備
+## 4. KeePassXC setup
 
-例:
+Example:
 
-- KDBX ファイル: `~/vault/dev.kdbx`
-- エントリー名: `myapp/dev`
+- KDBX file: `~/vault/dev.kdbx`
+- Entry name: `myapp/dev`
 
-そのエントリーの `Notes` に `.env` 形式で書きます。
+Write `.env`-style values in the entry `Notes` field:
 
 ```dotenv
 DATABASE_URL=postgres://app:secret@localhost:5432/myapp_dev
 REDIS_URL=redis://localhost:6379/0
 APP_SECRET=supersecret
-# コメントも可
+# comments are allowed
 ```
 
-### ルール
+### Rules
 
-- `KEY=value` 形式
-- `export KEY=value` も可
-- 空行可
-- `#` で始まる行はコメント
-- `=` の前後に空白は入れない
-- 複数行の値は非対応
-- 行末コメントは非対応
+- `KEY=value` format
+- `export KEY=value` is also allowed
+- Empty lines are allowed
+- Lines starting with `#` are treated as comments
+- Do not put spaces around `=`
+- Multiline values are not supported
+- Inline comments at the end of a line are not supported
 
-良い例:
+Good:
 
 ```dotenv
 DATABASE_URL=postgres://localhost:5432/app
@@ -101,7 +101,7 @@ REDIS_URL=redis://localhost:6379/0
 NEXTAUTH_SECRET=abc123
 ```
 
-避ける例:
+Avoid:
 
 ```dotenv
 DATABASE_URL = postgres://localhost:5432/app
@@ -112,15 +112,15 @@ b"
 
 ---
 
-## 5. `kpxc.sh` の使い方
+## 5. How to use `kpxc.sh`
 
-構文:
+Syntax:
 
 ```bash
 kpxc.sh <service> [keepassxc-cli args...]
 ```
 
-例:
+Examples:
 
 ```bash
 kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
@@ -128,14 +128,14 @@ kpxc.sh keepassxc-dev show -q -s -a Notes ~/vault/dev.kdbx myapp/dev
 kpxc.sh keepassxc-dev show -q -s ~/vault/dev.kdbx myapp/dev
 ```
 
-### key file を併用する場合
+### Using a key file
 
 ```bash
 export KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key"
 kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
 ```
 
-もしくは一時的に:
+Or temporarily:
 
 ```bash
 KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
@@ -144,15 +144,15 @@ KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
 
 ---
 
-## 6. `kpxc-run.sh` の使い方
+## 6. How to use `kpxc-run.sh`
 
-構文:
+Syntax:
 
 ```bash
 kpxc-run.sh <service> <kdbx_path> <entry_name> -- <command> [args...]
 ```
 
-例:
+Examples:
 
 ```bash
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- cargo run
@@ -160,18 +160,18 @@ kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- npm run dev
 kpxc-run.sh keepassxc-prod ~/vault/prod.kdbx myapp/prod -- bin/rails s
 ```
 
-このとき、`Notes` に書いてある内容が環境変数として注入されます。
+In these cases, the content written in `Notes` is injected as environment variables.
 
 ---
 
-## 7. 実行例
+## 7. Examples
 
 ### Rust
 
-想定:
+Assumptions:
 
 - KDBX: `~/vault/dev.kdbx`
-- entry: `my-rust-app/dev`
+- Entry: `my-rust-app/dev`
 - Notes:
 
 ```dotenv
@@ -181,13 +181,13 @@ APP_SECRET=dev-secret
 RUST_LOG=debug
 ```
 
-#### 開発実行
+#### Run in development
 
 ```bash
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
 ```
 
-#### テスト
+#### Test
 
 ```bash
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo test
@@ -209,10 +209,10 @@ kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- sqlx migrate run
 
 ### Rails
 
-想定:
+Assumptions:
 
 - KDBX: `~/vault/dev.kdbx`
-- entry: `invoice/dev`
+- Entry: `invoice/dev`
 - Notes:
 
 ```dotenv
@@ -223,19 +223,19 @@ SECRET_KEY_BASE=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 RAILS_ENV=development
 ```
 
-#### サーバ起動
+#### Start server
 
 ```bash
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails s
 ```
 
-#### console
+#### Console
 
 ```bash
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails c
 ```
 
-#### test
+#### Test
 
 ```bash
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails test
@@ -251,10 +251,10 @@ kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails db:migrate
 
 ### Next.js / Node.js
 
-想定:
+Assumptions:
 
 - KDBX: `~/vault/dev.kdbx`
-- entry: `nextapp/dev`
+- Entry: `nextapp/dev`
 - Notes:
 
 ```dotenv
@@ -291,23 +291,23 @@ kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npx prisma migrate dev
 
 ---
 
-## 8. よくある使い方を短くする
+## 8. Shortcuts for common usage
 
-`~/.zshrc` に alias や関数を足すと楽です。
+You can add aliases and helper functions to `~/.zshrc`.
 
-### alias 例
+### Alias example
 
 ```bash
 alias krun='kpxc-run.sh'
 ```
 
-例:
+Example:
 
 ```bash
 krun keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
 ```
 
-### プロジェクト専用の短縮関数
+### Project-specific helper functions
 
 ```bash
 rust-dev() {
@@ -323,7 +323,7 @@ next-dev() {
 }
 ```
 
-使い方:
+Usage:
 
 ```bash
 rust-dev cargo run
@@ -333,15 +333,15 @@ next-dev npm run dev
 
 ---
 
-## 9. トラブルシュート
+## 9. Troubleshooting
 
 ### `Error: required command not found: keepassxc-cli`
 
-KeePassXC CLI が入っていません。インストールして PATH を通してください。
+KeePassXC CLI is not installed. Please install it and make sure it is in your `PATH`.
 
 ### `Error: failed to read Keychain item for service: keepassxc-dev`
 
-Keychain にその `service` 名の項目がありません。再登録してください。
+There is no Keychain item for that `service` name. Please register it again:
 
 ```bash
 security add-generic-password -a "$USER" -s "keepassxc-dev" -w
@@ -349,27 +349,27 @@ security add-generic-password -a "$USER" -s "keepassxc-dev" -w
 
 ### `Error: KDBX file not found`
 
-パスを確認してください。`~` を使うときは、シェルから実行していれば通常展開されます。
+Check the path. When using `~`, it is usually expanded when you run from a normal shell.
 
 ### `Error: Notes is empty`
 
-対象 entry の `Notes` が空です。`.env` 形式で値を追加してください。
+The target entry `Notes` field is empty. Please add values in `.env` format.
 
 ### `Error: invalid line in Notes: ...`
 
-対応していない書式です。`KEY=value` の形に直してください。
+The line format is not supported. Please fix it to the `KEY=value` form.
 
 ---
 
-## 10. セキュリティ上の位置づけ
+## 10. Security considerations
 
-この構成では:
+In this setup:
 
-- KeePassXC の master password を **常時 export しない**
-- 必要時だけ Keychain から取り出す
-- `eval` を使わない
-- 子プロセスへ必要な環境変数だけ注入する
+- The KeePassXC master password is **not exported permanently**
+- It is read from Keychain only when needed
+- `eval` is not used
+- Only the required environment variables are injected into child processes
 
-ただし、実行された子プロセスには env が渡るため、アプリ側のログやデバッグ出力には引き続き注意が必要です。
+However, since environment variables are passed to the child process, you still need to be careful about application logs and debug output.
 
-CI では別途、GitHub Actions Secrets などの CI ネイティブ secrets を使う方が自然です。
+For CI, it is usually more natural to use CI-native secrets, such as GitHub Actions Secrets.
