@@ -193,18 +193,6 @@ kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo test
 ```
 
-#### nextest
-
-```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo nextest run
-```
-
-#### sqlx migration
-
-```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- sqlx migrate run
-```
-
 ---
 
 ### Rails
@@ -227,18 +215,6 @@ RAILS_ENV=development
 
 ```bash
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails s
-```
-
-#### Console
-
-```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails c
-```
-
-#### Test
-
-```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails test
 ```
 
 #### db:migrate
@@ -271,22 +247,26 @@ NODE_ENV=development
 kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npm run dev
 ```
 
-#### build
+#### Docker Compose
 
-```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npm run build
+`compose.yaml`
+
+```yaml
+services:
+  next:
+    build: .
+    command: npm run dev
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      AUTH_GITHUB_ID: ${AUTH_GITHUB_ID}
+      AUTH_GITHUB_SECRET: ${AUTH_GITHUB_SECRET}
+    ports:
+      - "3000:3000"
 ```
 
-#### start
-
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npm run start
-```
-
-#### Prisma migration
-
-```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npx prisma migrate dev
+kpxc-run keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- docker compose up next
 ```
 
 ---
