@@ -117,29 +117,29 @@ b"
 Syntax:
 
 ```bash
-kpxc.sh <service> [keepassxc-cli args...]
+kpxc <service> [keepassxc-cli args...]
 ```
 
 Examples:
 
 ```bash
-kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
-kpxc.sh keepassxc-dev show -q -s -a Notes ~/vault/dev.kdbx myapp/dev
-kpxc.sh keepassxc-dev show -q -s ~/vault/dev.kdbx myapp/dev
+kpxc keepassxc-dev ls ~/vault/dev.kdbx
+kpxc keepassxc-dev show -q -s -a Notes ~/vault/dev.kdbx myapp/dev
+kpxc keepassxc-dev show -q -s ~/vault/dev.kdbx myapp/dev
 ```
 
 ### Using a key file
 
 ```bash
 export KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key"
-kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
+kpxc keepassxc-dev ls ~/vault/dev.kdbx
 ```
 
 Or temporarily:
 
 ```bash
 KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
-  kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
+  kpxc keepassxc-dev ls ~/vault/dev.kdbx
 ```
 
 ---
@@ -149,15 +149,15 @@ KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
 Syntax:
 
 ```bash
-kpxc-run.sh <service> <kdbx_path> <entry_name> -- <command> [args...]
+kpxc-run <service> <kdbx_path> <entry_name> -- <command> [args...]
 ```
 
 Examples:
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- cargo run
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- npm run dev
-kpxc-run.sh keepassxc-prod ~/vault/prod.kdbx myapp/prod -- bin/rails s
+kpxc-run keepassxc-dev ~/vault/dev.kdbx myapp/dev -- cargo run
+kpxc-run keepassxc-dev ~/vault/dev.kdbx myapp/dev -- npm run dev
+kpxc-run keepassxc-prod ~/vault/prod.kdbx myapp/prod -- bin/rails s
 ```
 
 In these cases, the content written in `Notes` is injected as environment variables.

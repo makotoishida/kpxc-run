@@ -117,29 +117,29 @@ b"
 構文:
 
 ```bash
-kpxc.sh <service> [keepassxc-cli args...]
+kpxc <service> [keepassxc-cli args...]
 ```
 
 例:
 
 ```bash
-kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
-kpxc.sh keepassxc-dev show -q -s -a Notes ~/vault/dev.kdbx myapp/dev
-kpxc.sh keepassxc-dev show -q -s ~/vault/dev.kdbx myapp/dev
+kpxc keepassxc-dev ls ~/vault/dev.kdbx
+kpxc keepassxc-dev show -q -s -a Notes ~/vault/dev.kdbx myapp/dev
+kpxc keepassxc-dev show -q -s ~/vault/dev.kdbx myapp/dev
 ```
 
 ### key file を併用する場合
 
 ```bash
 export KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key"
-kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
+kpxc keepassxc-dev ls ~/vault/dev.kdbx
 ```
 
 もしくは一時的に:
 
 ```bash
 KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
-  kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
+  kpxc keepassxc-dev ls ~/vault/dev.kdbx
 ```
 
 ---
@@ -149,15 +149,15 @@ KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
 構文:
 
 ```bash
-kpxc-run.sh <service> <kdbx_path> <entry_name> -- <command> [args...]
+kpxc-run <service> <kdbx_path> <entry_name> -- <command> [args...]
 ```
 
 例:
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- cargo run
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- npm run dev
-kpxc-run.sh keepassxc-prod ~/vault/prod.kdbx myapp/prod -- bin/rails s
+kpxc-run keepassxc-dev ~/vault/dev.kdbx myapp/dev -- cargo run
+kpxc-run keepassxc-dev ~/vault/dev.kdbx myapp/dev -- npm run dev
+kpxc-run keepassxc-prod ~/vault/prod.kdbx myapp/prod -- bin/rails s
 ```
 
 このとき、`Notes` に書いてある内容が環境変数として注入されます。
