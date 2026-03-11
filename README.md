@@ -2,8 +2,8 @@
 
 This set of scripts stores the KeePassXC master password in **macOS Keychain** and passes it to `keepassxc-cli` only when needed.
 
-- `kpxc.sh`: thin wrapper around `keepassxc-cli`
-- `kpxc-run.sh`: reads `.env`-style content from the KeePassXC entry `Notes` field, injects them as environment variables, and runs a command
+- `kpxc`: thin wrapper around `keepassxc-cli`
+- `kpxc-run`: reads `.env`-style content from the KeePassXC entry `Notes` field, injects them as environment variables, and runs a command
 
 `eval` is not used.
 
@@ -112,7 +112,7 @@ b"
 
 ---
 
-## 5. How to use `kpxc.sh`
+## 5. How to use `kpxc`
 
 Syntax:
 
@@ -144,7 +144,7 @@ KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
 
 ---
 
-## 6. How to use `kpxc-run.sh`
+## 6. How to use `kpxc-run`
 
 Syntax:
 
@@ -278,7 +278,7 @@ You can add aliases and helper functions to `~/.zshrc`.
 ### Alias example
 
 ```bash
-alias krun='kpxc-run.sh'
+alias krun='kpxc-run'
 ```
 
 Example:
@@ -291,15 +291,15 @@ krun keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
 
 ```bash
 rust-dev() {
-  kpxc-run.sh keepassxc-dev "$HOME/vault/dev.kdbx" my-rust-app/dev -- "$@"
+  kpxc-run keepassxc-dev "$HOME/vault/dev.kdbx" my-rust-app/dev -- "$@"
 }
 
 rails-dev() {
-  kpxc-run.sh keepassxc-dev "$HOME/vault/dev.kdbx" invoice/dev -- "$@"
+  kpxc-run keepassxc-dev "$HOME/vault/dev.kdbx" invoice/dev -- "$@"
 }
 
 next-dev() {
-  kpxc-run.sh keepassxc-dev "$HOME/vault/dev.kdbx" nextapp/dev -- "$@"
+  kpxc-run keepassxc-dev "$HOME/vault/dev.kdbx" nextapp/dev -- "$@"
 }
 ```
 
