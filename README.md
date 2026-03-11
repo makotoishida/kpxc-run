@@ -184,13 +184,13 @@ RUST_LOG=debug
 #### Run in development
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
+kpxc-run keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
 ```
 
 #### Test
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo test
+kpxc-run keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo test
 ```
 
 ---
@@ -214,13 +214,13 @@ RAILS_ENV=development
 #### Start server
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails s
+kpxc-run keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails s
 ```
 
 #### db:migrate
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails db:migrate
+kpxc-run keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails db:migrate
 ```
 
 ---
@@ -244,7 +244,7 @@ NODE_ENV=development
 #### dev server
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npm run dev
+kpxc-run keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npm run dev
 ```
 
 #### Docker Compose
