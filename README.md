@@ -2,8 +2,8 @@
 
 This set of scripts stores the KeePassXC master password in **macOS Keychain** and passes it to `keepassxc-cli` only when needed.
 
-- `kpxc.sh`: thin wrapper around `keepassxc-cli`
-- `kpxc-run.sh`: reads `.env`-style content from the KeePassXC entry `Notes` field, injects them as environment variables, and runs a command
+- `kpxc`: thin wrapper around `keepassxc-cli`
+- `kpxc-run`: reads `.env`-style content from the KeePassXC entry `Notes` field, injects them as environment variables, and runs a command
 
 `eval` is not used.
 
@@ -112,52 +112,52 @@ b"
 
 ---
 
-## 5. How to use `kpxc.sh`
+## 5. How to use `kpxc`
 
 Syntax:
 
 ```bash
-kpxc.sh <service> [keepassxc-cli args...]
+kpxc <service> [keepassxc-cli args...]
 ```
 
 Examples:
 
 ```bash
-kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
-kpxc.sh keepassxc-dev show -q -s -a Notes ~/vault/dev.kdbx myapp/dev
-kpxc.sh keepassxc-dev show -q -s ~/vault/dev.kdbx myapp/dev
+kpxc keepassxc-dev ls ~/vault/dev.kdbx
+kpxc keepassxc-dev show -q -s -a Notes ~/vault/dev.kdbx myapp/dev
+kpxc keepassxc-dev show -q -s ~/vault/dev.kdbx myapp/dev
 ```
 
 ### Using a key file
 
 ```bash
 export KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key"
-kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
+kpxc keepassxc-dev ls ~/vault/dev.kdbx
 ```
 
 Or temporarily:
 
 ```bash
 KPXC_KEY_FILE="$HOME/.config/keepassxc/dev.key" \
-  kpxc.sh keepassxc-dev ls ~/vault/dev.kdbx
+  kpxc keepassxc-dev ls ~/vault/dev.kdbx
 ```
 
 ---
 
-## 6. How to use `kpxc-run.sh`
+## 6. How to use `kpxc-run`
 
 Syntax:
 
 ```bash
-kpxc-run.sh <service> <kdbx_path> <entry_name> -- <command> [args...]
+kpxc-run <service> <kdbx_path> <entry_name> -- <command> [args...]
 ```
 
 Examples:
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- cargo run
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx myapp/dev -- npm run dev
-kpxc-run.sh keepassxc-prod ~/vault/prod.kdbx myapp/prod -- bin/rails s
+kpxc-run keepassxc-dev ~/vault/dev.kdbx myapp/dev -- cargo run
+kpxc-run keepassxc-dev ~/vault/dev.kdbx myapp/dev -- npm run dev
+kpxc-run keepassxc-prod ~/vault/prod.kdbx myapp/prod -- bin/rails s
 ```
 
 In these cases, the content written in `Notes` is injected as environment variables.
@@ -184,13 +184,13 @@ RUST_LOG=debug
 #### Run in development
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
+kpxc-run keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
 ```
 
 #### Test
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo test
+kpxc-run keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo test
 ```
 
 ---
@@ -214,13 +214,13 @@ RAILS_ENV=development
 #### Start server
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails s
+kpxc-run keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails s
 ```
 
 #### db:migrate
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails db:migrate
+kpxc-run keepassxc-dev ~/vault/dev.kdbx invoice/dev -- bin/rails db:migrate
 ```
 
 ---
@@ -244,7 +244,7 @@ NODE_ENV=development
 #### dev server
 
 ```bash
-kpxc-run.sh keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npm run dev
+kpxc-run keepassxc-dev ~/vault/dev.kdbx nextapp/dev -- npm run dev
 ```
 
 #### Docker Compose
@@ -278,7 +278,7 @@ You can add aliases and helper functions to `~/.zshrc`.
 ### Alias example
 
 ```bash
-alias krun='kpxc-run.sh'
+alias krun='kpxc-run'
 ```
 
 Example:
@@ -291,15 +291,15 @@ krun keepassxc-dev ~/vault/dev.kdbx my-rust-app/dev -- cargo run
 
 ```bash
 rust-dev() {
-  kpxc-run.sh keepassxc-dev "$HOME/vault/dev.kdbx" my-rust-app/dev -- "$@"
+  kpxc-run keepassxc-dev "$HOME/vault/dev.kdbx" my-rust-app/dev -- "$@"
 }
 
 rails-dev() {
-  kpxc-run.sh keepassxc-dev "$HOME/vault/dev.kdbx" invoice/dev -- "$@"
+  kpxc-run keepassxc-dev "$HOME/vault/dev.kdbx" invoice/dev -- "$@"
 }
 
 next-dev() {
-  kpxc-run.sh keepassxc-dev "$HOME/vault/dev.kdbx" nextapp/dev -- "$@"
+  kpxc-run keepassxc-dev "$HOME/vault/dev.kdbx" nextapp/dev -- "$@"
 }
 ```
 
