@@ -1,3 +1,5 @@
+[日本語版はこちら](README.jp.md)
+
 ## KeePassXC + macOS Keychain wrappers
 
 This set of scripts stores the KeePassXC master password in **macOS Keychain** and passes it to `keepassxc-cli` only when needed.
