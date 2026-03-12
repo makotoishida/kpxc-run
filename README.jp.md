@@ -1,3 +1,5 @@
+[English version](README.md)
+
 ## KeePassXC + macOS Keychain wrappers
 
 このセットは、KeePassXC の master password を **macOS Keychain** に保存し、必要なときだけ `keepassxc-cli` に渡して使うためのものです。
